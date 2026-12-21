@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee1c8">
+  <title>A Christmas Letter for Yui ♡</title>
+  <style>
+    :root {
+      --ink: #513d31;
+      --red: #9e2f3d;
+      --paper: #f7edd9;
+      --paper-edge: #d7c6a7;
+      --green: #59664d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(255,255,255,.75), transparent 52%),
+        linear-gradient(135deg, #f1e7d5, #d9c8a9);
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      overflow-x: hidden;
+    }
+
+    .snowfall {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(3px 3px at 32px 48px, rgba(255,255,255,.9) 55%, transparent 100%),
+        radial-gradient(2px 2px at 142px 178px, rgba(255,255,255,.75) 55%, transparent 100%),
+        radial-gradient(3px 3px at 270px 112px, rgba(255,255,255,.85) 55%, transparent 100%);
+      background-size: 320px 320px;
+      animation: snowfall-drift 16s linear infinite;
+    }
+
+    .snowfall::before,
+    .snowfall::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-size: 320px 320px;
+      animation: snowfall-drift 24s linear infinite;
+    }
+
+    .snowfall::before {
+      opacity: .7;
+      background-image:
+        radial-gradient(2px 2px at 76px 120px, rgba(255,255,255,.8) 55%, transparent 100%),
+        radial-gradient(2px 2px at 230px 250px, rgba(255,255,255,.7) 55%, transparent 100%);
+      animation-duration: 22s;
+    }
+
+    .snowfall::after {
+      opacity: .55;
+      background-image:
+        radial-gradient(4px 4px at 110px 40px, rgba(255,255,255,.8) 55%, transparent 100%),
+        radial-gradient(3px 3px at 290px 210px, rgba(255,255,255,.75) 55%, transparent 100%);
+      animation-duration: 30s;
+    }
+
+    @keyframes snowfall-drift {
+      to { background-position: 0 320px; }
+    }
+
+    .sparkles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 1.5px 6px at 9% 22%, rgba(205,92,92,.8) 55%, transparent 100%),
+        radial-gradient(ellipse 6px 1.5px at 9% 22%, rgba(205,92,92,.8) 55%, transparent 100%),
+        radial-gradient(ellipse 1.5px 5px at 91% 18%, rgba(205,92,92,.7) 55%, transparent 100%),
+        radial-gradient(ellipse 5px 1.5px at 91% 18%, rgba(205,92,92,.7) 55%, transparent 100%),
+        radial-gradient(ellipse 1px 4px at 13% 78%, rgba(205,92,92,.65) 55%, transparent 100%),
+        radial-gradient(ellipse 4px 1px at 13% 78%, rgba(205,92,92,.65) 55%, transparent 100%);
+      animation: sparkle-twinkle 3.8s ease-in-out infinite alternate;
+    }
+
+    .sparkles::before,
+    .sparkles::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      filter: drop-shadow(0 0 3px rgba(205,92,92,.35));
+    }
+
+    .sparkles::before {
+      background-image:
+        radial-gradient(ellipse 1.5px 6px at 86% 76%, rgba(205,92,92,.75) 55%, transparent 100%),
+        radial-gradient(ellipse 6px 1.5px at 86% 76%, rgba(205,92,92,.75) 55%, transparent 100%),
+        radial-gradient(ellipse 1px 4px at 94% 48%, rgba(205,92,92,.6) 55%, transparent 100%),
+        radial-gradient(ellipse 4px 1px at 94% 48%, rgba(205,92,92,.6) 55%, transparent 100%);
+      animation: sparkle-twinkle 4.6s ease-in-out -1.7s infinite alternate;
+    }
+
+    .sparkles::after {
+      background-image:
+        radial-gradient(circle at 5% 48%, rgba(205,92,92,.75) 0 2px, transparent 3px),
+        radial-gradient(circle at 96% 32%, rgba(205,92,92,.65) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 7% 90%, rgba(205,92,92,.7) 0 1.5px, transparent 2.5px);
+      animation: sparkle-twinkle 3s ease-in-out -1s infinite alternate;
+    }
+
+    @keyframes sparkle-twinkle {
+      from { opacity: .2; }
+      to { opacity: .8; }
+    }
+
+    button { font: inherit; }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      width: min(960px, 100%);
+      text-align: center;
+    }
+
+    .heading {
+      margin-bottom: 12px;
+      color: var(--red);
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-weight: normal;
+      letter-spacing: .03em;
+    }
+
+    .subheading {
+      margin: -4px 0 12px;
+      font-style: italic;
+      opacity: .78;
+    }
+
+    .stage {
+      min-height: min(680px, 75vh);
+      height: 680px;
+      max-height: 75vh;
+      position: relative;
+      display: grid;
+      place-items: center;
+      perspective: 1800px;
+      isolation: isolate;
+    }
+
+    /* Envelope */
+    .envelope {
+      width: min(570px, 88vw);
+      height: min(365px, 55vw);
+      min-height: 230px;
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -42%);
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      filter: drop-shadow(0 22px 22px rgba(66,45,24,.2));
+      z-index: 5;
+      transition: opacity .55s ease, transform .7s ease;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border: 1px solid #bca47d;
+      border-radius: 7px;
+      background: #FAEBD7;
+      overflow: hidden;
+    }
+
+    .envelope-back::before,
+    .envelope-back::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .envelope-back::before {
+      background: linear-gradient(145deg, transparent 49.8%, rgba(151,119,76,.32) 50%, transparent 50.3%);
+    }
+
+    .envelope-back::after {
+      background: linear-gradient(35deg, transparent 49.8%, rgba(151,119,76,.25) 50%, transparent 50.3%);
+    }
+
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: #F3DEC2;
+      clip-path: polygon(0 100%, 0 0, 50% 58%, 100% 0, 100% 100%);
+      border-radius: 0 0 7px 7px;
+    }
+
+    .flap {
+      position: absolute;
+      z-index: 4;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: #F0D8B8;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform .75s cubic-bezier(.2,.7,.2,1);
+      filter: drop-shadow(0 4px 3px rgba(69,47,24,.15));
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      top: 49%;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #f8e9d1;
+      background: #CD5C5C;
+      border: 2px solid rgba(255,235,208,.45);
+      box-shadow: 0 4px 8px rgba(60,30,20,.25);
+      font-size: 26px;
+      transition: opacity .25s, transform .35s;
+    }
+
+    .to-line {
+      position: absolute;
+      z-index: 3;
+      bottom: 25px;
+      left: 0;
+      right: 0;
+      font-size: clamp(16px, 2.5vw, 21px);
+      letter-spacing: .14em;
+      color: #715438;
+    }
+
+    .envelope.open {
+      opacity: 0;
+      transform: translate(-50%, -49%) scale(.94);
+      pointer-events: none;
+    }
+
+    .envelope.open .flap { transform: rotateX(180deg); }
+    .envelope.open .seal { opacity: 0; transform: translate(-50%, -50%) scale(.6); }
+
+    /* Card and page-turning mechanism */
+    .card-wrap {
+      position: relative;
+      width: min(440px, 78vw);
+      height: min(600px, 68vh);
+      min-height: 390px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(150px) scale(.72) rotate(-3deg);
+      transition:
+        transform 1.05s cubic-bezier(.16,.85,.25,1),
+        opacity .45s ease;
+      z-index: 3;
+      perspective: 1800px;
+    }
+
+    .card-wrap.out {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1) rotate(0);
+      cursor: pointer;
+    }
+
+    .page-base {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .page-base img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: var(--paper);
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .page-base .flip-card {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      visibility: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipping {
+      visibility: visible;
+      transition: transform .75s cubic-bezier(.4,0,.2,1);
+    }
+
+    .flip-card.forward { transform: rotateY(0deg); }
+    .flip-card.forward.flipping { transform: rotateY(-180deg); }
+    .flip-card.backward { transform: rotateY(0deg); }
+    .flip-card.backward.flipping { transform: rotateY(180deg); }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--paper);
+    }
+
+    .flip-face.back {
+      transform: rotateY(180deg);
+    }
+
+    .page-edge {
+      position: absolute;
+      z-index: 4;
+      top: 0;
+      bottom: 0;
+      width: 17%;
+      border: 0;
+      padding: 0;
+      color: rgba(91,65,43,.5);
+      background: transparent;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    .page-edge:hover,
+    .page-edge:focus-visible { opacity: 1; }
+    .page-edge.next { right: 0; background: linear-gradient(90deg, transparent, rgba(91,65,43,.08)); }
+    .page-edge.prev { left: 0; background: linear-gradient(90deg, rgba(91,65,43,.08), transparent); }
+    .page-edge span { font-size: 26px; }
+
+    .page-count {
+      margin-top: 12px;
+      min-height: 20px;
+      font-size: 13px;
+      letter-spacing: .12em;
+      color: #765d45;
+      opacity: .8;
+    }
+
+    .instructions {
+      margin: 4px 0 0;
+      font-size: 14px;
+      opacity: .75;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .control {
+      border: 1px solid #a68a64;
+      border-radius: 30px;
+      background: rgba(250,242,225,.9);
+      color: #604936;
+      padding: 10px 17px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(75,49,26,.08);
+      transition: transform .15s, background .15s;
+    }
+
+    .control:hover { background: #fffaf0; transform: translateY(-1px); }
+    .control:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+    .control.primary { color: #fff4e4; background: var(--red); border-color: var(--red); }
+
+    .music-note {
+      min-height: 18px;
+      margin: 11px 0 0;
+      font-size: 12px;
+      opacity: .7;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 600px) {
+      body { padding: 18px 10px; }
+      .stage { height: 570px; min-height: 520px; max-height: none; }
+      .card-wrap { width: min(360px, 82vw); height: min(500px, 68vh); min-height: 390px; }
+      .envelope { height: 260px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .snowfall,
+      .sparkles { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snowfall" aria-hidden="true"></div>
+  <div class="sparkles" aria-hidden="true"></div>
+  <main class="app">
+    <h1 class="heading">A Christmas letter ♡</h1>
+    <p class="subheading">Something special for Yui</p>
+
+    <section class="stage" aria-label="Interactive Christmas letter">
+      <button class="envelope" id="envelope" type="button" aria-label="Open the envelope for Yui">
+        <span class="envelope-back"></span>
+        <span class="flap"></span>
+        <span class="envelope-pocket"></span>
+        <span class="seal">♥</span>
+        <span class="to-line">To: Yui ♡</span>
+      </button>
+
+      <div class="card-wrap" id="cardWrap" aria-label="Four-page Christmas card">
+        <div class="page-base">
+          <img id="baseImage" src="cover page .jpg" alt="Christmas card page 1 of 4" draggable="false">
+          <div class="flip-card" id="flipCard" aria-hidden="true">
+            <div class="flip-face front"><img id="flipFront" alt="" draggable="false"></div>
+            <div class="flip-face back"><img id="flipBack" alt="" draggable="false"></div>
+          </div>
+        </div>
+
+        <button class="page-edge prev" id="prevEdge" type="button" aria-label="Turn to the previous page"><span>‹</span></button>
+        <button class="page-edge next" id="nextEdge" type="button" aria-label="Turn to the next page"><span>›</span></button>
+      </div>
+    </section>
+
+    <div class="page-count" id="pageCount">THE ENVELOPE</div>
+    <p class="instructions" id="instructions">Click the envelope to open your letter.</p>
+
+    <div class="controls">
+      <button class="control primary" id="openButton" type="button">Open the envelope ✉</button>
+      <button class="control" id="previousButton" type="button" disabled>← Previous</button>
+      <button class="control" id="nextButton" type="button" disabled>Next page →</button>
+      <button class="control" id="musicButton" type="button" aria-pressed="false">Music off ♫</button>
+      <button class="control" id="replayButton" type="button">Start again ↻</button>
+    </div>
+
+    <p class="music-note" id="musicStatus">Music is off</p>
+    <audio id="christmasMusic" src="Mariah Carey - All I Want for Christmas Is You (Make My Wish Come True Edition) copy.mp3" preload="auto" loop></audio>
+  </main>
+
+  <script>
+    const pages = [
+      { src: "cover page .jpg",   label: "COVER" },
+      { src: "content1 .jpeg", label: "ENGLISH" },
+      { src: "content 2 .jpeg", label: "JAPANESE" },
+      { src: "ending page .jpeg",   label: "THE END" }
+    ];
+
+    const envelope = document.getElementById("envelope");
+    const cardWrap = document.getElementById("cardWrap");
+    const baseImage = document.getElementById("baseImage");
+    const flipCard = document.getElementById("flipCard");
+    const flipFront = document.getElementById("flipFront");
+    const flipBack = document.getElementById("flipBack");
+    const openButton = document.getElementById("openButton");
+    const previousButton = document.getElementById("previousButton");
+    const nextButton = document.getElementById("nextButton");
+    const musicButton = document.getElementById("musicButton");
+    const previousEdge = document.getElementById("prevEdge");
+    const nextEdge = document.getElementById("nextEdge");
+    const replayButton = document.getElementById("replayButton");
+    const pageCount = document.getElementById("pageCount");
+    const instructions = document.getElementById("instructions");
+    const music = document.getElementById("christmasMusic");
+    const musicStatus = document.getElementById("musicStatus");
+
+    let currentPage = 0;
+    let isOpen = false;
+    let isTurning = false;
+    let touchStartX = null;
+    let pageTurnTimeout;
+    let pageTurnId = 0;
+
+    function updateMusicInterface() {
+      const isPlaying = !music.paused;
+      musicButton.textContent = isPlaying ? "Music on ♫" : "Music off ♫";
+      musicButton.setAttribute("aria-pressed", String(isPlaying));
+      musicStatus.textContent = isPlaying
+        ? "Playing Christmas song ♪"
+        : "Music is off";
+    }
+
+    function updateInterface() {
+      pageCount.textContent = isOpen
+        ? `${pages[currentPage].label}  ·  ${currentPage + 1} / ${pages.length}`
+        : "THE ENVELOPE";
+
+      previousButton.disabled = !isOpen || currentPage === 0 || isTurning;
+      nextButton.disabled = !isOpen || currentPage === pages.length - 1 || isTurning;
+      previousEdge.disabled = previousButton.disabled;
+      nextEdge.disabled = nextButton.disabled;
+
+      if (!isOpen) {
+        instructions.textContent = "Click the envelope to open your letter.";
+      } else if (currentPage === 0) {
+        instructions.textContent = "Click the letter or Next page to turn forward.";
+      } else if (currentPage === pages.length - 1) {
+        instructions.textContent = "Merry Christmas ♡";
+      } else {
+        instructions.textContent = "Click the letter to turn forward, or use Previous to go back.";
+      }
+    }
+
+    function openEnvelope() {
+      if (isOpen) return;
+      isOpen = true;
+
+      // Playback is attempted directly from the envelope click, as browsers require
+      // a user gesture before starting audio.
+      music.play().then(updateMusicInterface).catch(() => {
+        updateMusicInterface();
+        musicStatus.textContent = "Music could not start. Tap Music on to try again.";
+      });
+
+      envelope.classList.add("open");
+      openButton.classList.add("hidden");
+
+      window.setTimeout(() => {
+        cardWrap.classList.add("out");
+        updateInterface();
+      }, 350);
+    }
+
+    function turnPage(direction) {
+      if (!isOpen || isTurning) return;
+      const nextIndex = currentPage + direction;
+      if (nextIndex < 0 || nextIndex >= pages.length) return;
+
+      isTurning = true;
+      const newIndex = nextIndex;
+
+      const turnId = ++pageTurnId;
+      let frontLoaded = false;
+      let backLoaded = false;
+      let flipStarted = false;
+
+      const clearFlipHandlers = () => {
+        flipFront.onload = null;
+        flipFront.onerror = null;
+        flipBack.onload = null;
+        flipBack.onerror = null;
+      };
+
+      const failTurn = () => {
+        if (turnId !== pageTurnId) return;
+        pageTurnId += 1;
+        clearFlipHandlers();
+        flipCard.className = "flip-card";
+        flipCard.style.visibility = "hidden";
+        isTurning = false;
+        updateInterface();
+        instructions.textContent = "Could not load the next page. Please try again.";
+      };
+
+      const beginFlip = () => {
+        if (turnId !== pageTurnId || flipStarted || !frontLoaded || !backLoaded) return;
+        flipStarted = true;
+        flipCard.className = `flip-card ${direction > 0 ? "forward" : "backward"}`;
+        flipCard.style.visibility = "visible";
+        void flipCard.offsetWidth;
+        requestAnimationFrame(() => {
+          if (turnId !== pageTurnId) return;
+          flipCard.classList.add("flipping");
+        });
+
+        pageTurnTimeout = window.setTimeout(() => {
+          if (turnId !== pageTurnId) return;
+          baseImage.src = pages[newIndex].src;
+          baseImage.alt = `Christmas card ${pages[newIndex].label.toLowerCase()}`;
+          flipCard.className = "flip-card";
+          flipCard.style.visibility = "hidden";
+          clearFlipHandlers();
+          currentPage = newIndex;
+          isTurning = false;
+          updateInterface();
+        }, 800);
+      };
+
+      flipFront.onload = () => {
+        frontLoaded = true;
+        beginFlip();
+      };
+      flipFront.onerror = failTurn;
+      flipBack.onload = () => {
+        backLoaded = true;
+        beginFlip();
+      };
+      flipBack.onerror = failTurn;
+      flipFront.src = pages[currentPage].src;
+      flipBack.src = pages[newIndex].src;
+    }
+
+    function restart() {
+      pageTurnId += 1;
+      window.clearTimeout(pageTurnTimeout);
+      music.pause();
+      try { music.currentTime = 0; } catch (_) {}
+      updateMusicInterface();
+      currentPage = 0;
+      isOpen = false;
+      isTurning = false;
+      cardWrap.classList.remove("out");
+      envelope.classList.remove("open");
+      openButton.classList.remove("hidden");
+      baseImage.src = pages[0].src;
+      baseImage.alt = "Christmas card cover";
+      flipCard.className = "flip-card";
+      flipCard.style.visibility = "hidden";
+      flipFront.onload = null;
+      flipFront.onerror = null;
+      flipBack.onload = null;
+      flipBack.onerror = null;
+      updateInterface();
+    }
+
+    function toggleMusic() {
+      if (!music.paused) {
+        music.pause();
+        updateMusicInterface();
+        return;
+      }
+
+      music.play().then(updateMusicInterface).catch(() => {
+        updateMusicInterface();
+        musicStatus.textContent = "Music could not start. Check the audio file and try again.";
+      });
+    }
+
+    envelope.addEventListener("click", openEnvelope);
+    openButton.addEventListener("click", openEnvelope);
+    nextButton.addEventListener("click", () => turnPage(1));
+    previousButton.addEventListener("click", () => turnPage(-1));
+    nextEdge.addEventListener("click", () => turnPage(1));
+    previousEdge.addEventListener("click", () => turnPage(-1));
+    musicButton.addEventListener("click", toggleMusic);
+    replayButton.addEventListener("click", restart);
+    cardWrap.addEventListener("click", event => {
+      if (event.target.closest("button")) return;
+      turnPage(1);
+    });
+
+    // Swipe left to go forward; swipe right to go back.
+    cardWrap.addEventListener("touchstart", event => {
+      touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+
+    cardWrap.addEventListener("touchend", event => {
+      if (touchStartX === null) return;
+      const deltaX = event.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(deltaX) > 55) turnPage(deltaX < 0 ? 1 : -1);
+      touchStartX = null;
+    }, { passive: true });
+
+    // Keyboard support.
+    document.addEventListener("keydown", event => {
+      if (!isOpen) {
+        if (event.key === "Enter" || event.key === " ") openEnvelope();
+        return;
+      }
+      if (event.key === "ArrowRight") turnPage(1);
+      if (event.key === "ArrowLeft") turnPage(-1);
+    });
+
+    updateInterface();
+  </script>
+</body>
+</html>
